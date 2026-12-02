@@ -5,8 +5,9 @@ import Views from 'koa-ejs'
 import Static from 'koa-static'
 import webpackConfig from './webpack.config.babel.js'
 import webpack from 'webpack'
-import webpackDevMiddleware from 'koa-webpack-dev-middleware'
-import webpackHotMiddleware from 'koa-webpack-hot-middleware'
+import connect from 'koa-connect'
+import webpackDevMiddleware from 'webpack-dev-middleware'
+import webpackHotMiddleware from 'webpack-hot-middleware'
 import Users from './routes/user.js'
 
 const app = new Koa()
@@ -22,11 +23,10 @@ Views(app, {
 const compiler = webpack(webpackConfig)
 
 const wdm = webpackDevMiddleware(compiler, {
-  noInfo: true
-  // publicPath: config.output.publicPath
+  logLevel: 'warn'
 })
-app.use(wdm)
-app.use(webpackHotMiddleware(compiler))
+app.use(connect(wdm))
+app.use(connect(webpackHotMiddleware(compiler)))
 app.use(Static(path.join(__dirname, 'static')))
 app.use(BodyParser())
 
