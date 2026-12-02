@@ -22,9 +22,7 @@ Views(app, {
 
 const compiler = webpack(webpackConfig)
 
-const wdm = webpackDevMiddleware(compiler, {
-  logLevel: 'warn'
-})
+const wdm = webpackDevMiddleware(compiler, { stats: 'errors-warnings' })
 app.use(connect(wdm))
 app.use(connect(webpackHotMiddleware(compiler)))
 app.use(Static(path.join(__dirname, 'static')))
